@@ -1,0 +1,701 @@
+﻿<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lash Designer - Catálogo Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lashGold: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E8',
+                            200: '#EFE5D0',
+                            300: '#E0CCA1',
+                            400: '#D4AF37', /* Dourado Principal */
+                            500: '#C5A028',
+                            600: '#997B1D',
+                        },
+                        lashDark: {
+                            900: '#0A0A0A', /* Preto de Fundo */
+                            800: '#121212', /* Preto de Cards */
+                            700: '#1C1C1C', /* Cinza Escuro */
+                            600: '#2A2A2A',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        cursive: ['Alex Brush', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-gold {
+            box-shadow: 0 4px 30px rgba(212, 175, 55, 0.15);
+        }
+        .glow-gold-hover:hover {
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+            border-color: #D4AF37;
+        }
+        .lash-path {
+            transition: all 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-lashDark-900 text-white font-sans selection:bg-lashGold-400 selection:text-lashDark-900">
+
+    <!-- Barra de Navegação Premium (Glassmorphism) -->
+    <nav class="sticky top-0 z-50 bg-lashDark-900/80 backdrop-blur-md border-b border-lashDark-600/50 py-3 px-4 transition-all duration-300">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <a href="#" class="font-serif text-base md:text-lg tracking-widest font-semibold text-white flex items-center gap-1.5 uppercase">
+                <span class="font-cursive text-3xl text-lashGold-400 normal-case">Studio</span> SM
+            </a>
+            
+            <!-- Links de Navegação Rápidos -->
+            <div class="hidden md:flex items-center gap-6 text-[10px] uppercase tracking-widest font-semibold">
+                <a href="#simulador" class="text-gray-300 hover:text-lashGold-400 transition">Simulador</a>
+                <a href="#servicos" class="text-gray-300 hover:text-lashGold-400 transition">Serviços</a>
+                <a href="#cuidados" class="text-gray-300 hover:text-lashGold-400 transition">Cuidados</a>
+                <a href="#agendamento" class="bg-lashGold-400/10 text-lashGold-400 border border-lashGold-400/30 px-3 py-1.5 rounded-full hover:bg-lashGold-400 hover:text-lashDark-900 transition">Agendar</a>
+            </div>
+
+            <!-- Botão de Partilha Rápida -->
+            <button onclick="shareCatalog()" class="text-lashGold-400 hover:text-white text-xs bg-lashDark-800 border border-lashDark-600 hover:border-lashGold-400/50 px-3 py-2 rounded-xl transition flex items-center gap-2 font-bold tracking-wider uppercase">
+                <i class="fa-solid fa-share-nodes"></i> <span>Partilhar</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Cabeçalho / Secção Hero -->
+    <header class="relative overflow-hidden bg-gradient-to-b from-black via-lashDark-900 to-lashDark-800 pt-16 pb-20 px-4 text-center border-b border-lashDark-600/50">
+        <!-- Elementos decorativos de fundo dourados -->
+        <div class="absolute top-6 left-6 text-lashGold-400/20 text-3xl"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="absolute bottom-12 right-8 text-lashGold-400/20 text-4xl"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div class="absolute top-1/3 right-16 text-lashGold-400/10 text-2xl"><i class="fa-regular fa-star"></i></div>
+
+        <div class="max-w-2xl mx-auto">
+            <span class="font-cursive text-4xl md:text-5xl text-lashGold-400 block mb-3">Studio SM</span>
+            <h1 class="font-serif text-3xl md:text-5xl font-bold tracking-widest text-white uppercase mb-4">Lash Designer</h1>
+            <div class="h-[1.5px] w-24 bg-gradient-to-r from-transparent via-lashGold-400 to-transparent mx-auto my-4"></div>
+            <p class="text-xs md:text-sm tracking-[0.2em] uppercase text-lashGold-300 mb-6 font-medium">O olhar de luxo que sempre desejou</p>
+            <p class="text-xs md:text-sm italic text-gray-400 max-w-md mx-auto leading-relaxed">"A elegância é a única beleza que nunca esmorece. Invista no seu olhar com exclusividade." ✨</p>
+        </div>
+    </header>
+
+    <!-- Secção Principal do Catálogo -->
+    <main class="max-w-4xl mx-auto px-4 -mt-10 relative z-10">
+        
+        <!-- Simulador Interativo de Olhar (Tema Escuro & Dourado) -->
+        <section id="simulador" class="bg-lashDark-800 rounded-3xl p-6 md:p-8 border border-lashDark-600 shadow-2xl mb-12 glow-gold">
+            <div class="text-center mb-6">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-lashGold-400 uppercase">Tecnologia & Beleza</span>
+                <h2 class="font-serif text-2xl md:text-3xl font-semibold text-white mt-1">Simulador de Estilos</h2>
+                <p class="text-xs text-gray-400 mt-1">Selecione as técnicas abaixo para visualizar o efeito dos cílios em tempo real</p>
+            </div>
+
+            <!-- Visualização do Olho com linhas brancas e douradas -->
+            <div class="flex justify-center items-center py-8 bg-black/50 rounded-2xl border border-lashDark-600 max-w-sm mx-auto mb-6">
+                <div class="relative w-64 h-32 flex items-center justify-center">
+                    <svg viewBox="0 0 200 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Pálpebra elegante em tom dourado -->
+                        <path d="M 30 50 Q 100 20 170 50" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M 30 50 Q 100 30 170 50" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.3" />
+                        
+                        <!-- Cílios Base Brancos/Cinzas para contraste no escuro -->
+                        <g stroke="#e5e5e5" stroke-linecap="round" fill="none">
+                            <path d="M 40 48 Q 35 40 32 38" stroke-width="1" opacity="0.6"/>
+                            <path d="M 55 45 Q 50 35 48 30" stroke-width="1.2" opacity="0.7"/>
+                            <path d="M 145 45 Q 152 35 158 32" stroke-width="1.2" opacity="0.7"/>
+                            <path d="M 160 48 Q 168 40 174 38" stroke-width="1" opacity="0.6"/>
+                        </g>
+
+                        <!-- ESTILO: Brasileiro Express (Leve, natural) -->
+                        <g id="sim-express" class="dash-path" stroke="#ffffff" stroke-linecap="round" fill="none" opacity="1">
+                            <path d="M 65 43 Q 62 30 60 22" stroke-width="1.5" />
+                            <path d="M 80 41 Q 78 26 77 18" stroke-width="1.6" />
+                            <path d="M 95 40 Q 95 24 95 16" stroke-width="1.6" />
+                            <path d="M 110 40 Q 112 24 114 16" stroke-width="1.6" />
+                            <path d="M 125 41 Q 128 26 131 18" stroke-width="1.6" />
+                            <path d="M 140 43 Q 145 30 149 22" stroke-width="1.5" />
+                        </g>
+
+                        <!-- ESTILO: Volume Brasileiro (Fios em Y, marcantes) -->
+                        <g id="sim-vol-br" class="lash-path hidden" stroke="#ffffff" stroke-linecap="round" fill="none">
+                            <path d="M 65 43 Q 60 28 55 18 M 65 43 Q 63 28 62 18" stroke-width="2" />
+                            <path d="M 80 41 Q 75 24 70 14 M 80 41 Q 81 24 82 14" stroke-width="2.2" />
+                            <path d="M 95 40 Q 92 22 88 12 M 95 40 Q 98 22 102 12" stroke-width="2.2" />
+                            <path d="M 110 40 Q 108 22 106 12 M 110 40 Q 114 22 118 12" stroke-width="2.2" />
+                            <path d="M 125 41 Q 126 24 128 14 M 125 41 Q 132 24 137 14" stroke-width="2.2" />
+                            <path d="M 140 43 Q 143 28 146 18 M 140 43 Q 148 28 153 18" stroke-width="2" />
+                        </g>
+
+                        <!-- ESTILO: Volume Egípcio (Fios cruzados/W, textura luxuosa) -->
+                        <g id="sim-egipcio" class="lash-path hidden" stroke="#D4AF37" stroke-linecap="round" fill="none">
+                            <path d="M 65 43 Q 57 26 51 16 M 65 43 Q 62 26 60 15 M 65 43 Q 67 26 70 16" stroke-width="2" />
+                            <path d="M 80 41 Q 72 22 66 11 M 80 41 Q 78 22 77 10 M 80 41 Q 84 22 88 11" stroke-width="2.2" />
+                            <path d="M 95 40 Q 88 20 83 9 M 95 40 Q 95 20 95 8 M 95 40 Q 102 20 107 9" stroke-width="2.2" />
+                            <path d="M 110 40 Q 103 20 98 9 M 110 40 Q 110 20 110 8 M 110 40 Q 117 20 123 9" stroke-width="2.2" />
+                            <path d="M 125 41 Q 120 22 116 11 M 125 41 Q 126 22 128 10 M 125 41 Q 133 22 139 11" stroke-width="2.2" />
+                            <path d="M 140 43 Q 136 26 132 16 M 140 43 Q 142 26 145 15 M 140 43 Q 148 26 154 16" stroke-width="2" />
+                        </g>
+
+                        <!-- ESTILO: Fox Eyes (Super alongado nas pontas) -->
+                        <g id="sim-fox" class="lash-path hidden" stroke="#D4AF37" stroke-linecap="round" fill="none">
+                            <path d="M 55 45 Q 50 36 46 32" stroke-width="1.2" />
+                            <path d="M 70 42 Q 65 30 61 24" stroke-width="1.5" />
+                            <path d="M 85 41 Q 82 26 79 18" stroke-width="1.8" />
+                            <path d="M 100 40 Q 101 22 102 14" stroke-width="2" />
+                            <path d="M 115 40 Q 120 20 125 11" stroke-width="2.2" />
+                            <path d="M 130 41 Q 141 18 152 10" stroke-width="2.5" stroke="#ffffff" />
+                            <path d="M 145 43 Q 160 21 172 13" stroke-width="2.6" stroke="#ffffff" />
+                            <path d="M 158 45 Q 175 25 186 21" stroke-width="2.3" stroke="#ffffff" />
+                        </g>
+                    </svg>
+
+                    <!-- Selo de Categoria -->
+                    <span id="active-style-badge" class="absolute bottom-2 bg-lashGold-400 text-lashDark-900 text-[9px] tracking-[0.15em] uppercase px-3 py-1 rounded-full font-bold shadow-md transition-all duration-300">
+                        Brasileiro Express
+                    </span>
+                </div>
+            </div>
+
+            <!-- Botões do Simulador -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <button onclick="selectSim('express', 'Brasileiro Express')" id="btn-sim-express" class="sim-btn active border-2 border-lashGold-400 bg-lashGold-400/10 text-white text-xs font-semibold py-3 px-2 rounded-xl transition duration-300">
+                    Brasileiro Express
+                </button>
+                <button onclick="selectSim('vol-br', 'Volume Brasileiro')" id="btn-sim-vol-br" class="sim-btn border-2 border-lashDark-600 hover:border-lashGold-400 text-gray-400 hover:text-white text-xs font-semibold py-3 px-2 rounded-xl transition duration-300">
+                    Volume Brasileiro
+                </button>
+                <button onclick="selectSim('egipcio', 'Volume Egípcio')" id="btn-sim-egipcio" class="sim-btn border-2 border-lashDark-600 hover:border-lashGold-400 text-gray-400 hover:text-white text-xs font-semibold py-3 px-2 rounded-xl transition duration-300">
+                    Volume Egípcio
+                </button>
+                <button onclick="selectSim('fox', 'Fox Eyes')" id="btn-sim-fox" class="sim-btn border-2 border-lashDark-600 hover:border-lashGold-400 text-gray-400 hover:text-white text-xs font-semibold py-3 px-2 rounded-xl transition duration-300">
+                    Fox Eyes
+                </button>
+            </div>
+        </section>
+
+        <!-- Menu de Serviços / Catálogo de Preços -->
+        <section id="servicos" class="space-y-6">
+            <div class="text-center mb-6">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-lashGold-400 uppercase">Tabela de Serviços</span>
+                <h2 class="font-serif text-2xl md:text-3xl font-semibold text-white mt-1">As Nossas Técnicas</h2>
+            </div>
+
+            <!-- Técnica 1: Brasileiro Express -->
+            <div class="bg-lashDark-800 rounded-3xl p-6 border border-lashDark-600 hover:border-lashGold-400/50 shadow-md transition-all duration-300 group glow-gold-hover">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-[9px] bg-lashGold-400 text-lashDark-900 font-bold uppercase tracking-widest px-2 py-0.5 rounded">Clássico</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1 group-hover:text-lashGold-400 transition duration-300">Brasileiro Express</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-gray-500 block line-through">R$ 170</span>
+                        <span class="font-serif text-xl font-bold text-lashGold-400">R$ 150</span>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-300 mb-4 leading-relaxed">Natural, leve e delicado para o dia a dia. Uma aplicação precisa e rápida para valorizar o seu olhar natural com a máxima praticidade e elegância. 🤍</p>
+                <div class="flex flex-wrap items-center justify-between border-t border-lashDark-600 pt-3 text-xs text-gray-400 gap-2">
+                    <span class="flex items-center gap-1.5 text-rose-400 font-medium"><i class="fa-solid fa-triangle-exclamation"></i> Sem manutenção</span>
+                    <button onclick="preFillBooking('Brasileiro Express')" class="text-lashGold-400 hover:text-white font-bold tracking-wider uppercase text-xs flex items-center gap-1 transition">
+                        Selecionar <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Técnica 2: Volume Brasileiro -->
+            <div class="bg-lashDark-800 rounded-3xl p-6 border border-lashDark-600 hover:border-lashGold-400/50 shadow-md transition-all duration-300 group glow-gold-hover">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-[9px] bg-white text-black font-bold uppercase tracking-widest px-2 py-0.5 rounded">Mais Procurado</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1 group-hover:text-lashGold-400 transition duration-300">Volume Brasileiro</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-serif text-xl font-bold text-lashGold-400">R$ 170</span>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-300 mb-4 leading-relaxed">Mais volume sem perder a naturalidade. Fios tecnológicos em formato de Y que garantem preenchimento ideal, retenção extraordinária e extrema leveza. ✨</p>
+                <div class="flex flex-wrap items-center justify-between border-t border-lashDark-600 pt-3 text-xs text-gray-400 gap-2">
+                    <span class="flex items-center gap-1.5 text-lashGold-300"><i class="fa-solid fa-arrows-rotate"></i> Manutenção: R$ 100,00</span>
+                    <button onclick="preFillBooking('Volume Brasileiro')" class="text-lashGold-400 hover:text-white font-bold tracking-wider uppercase text-xs flex items-center gap-1 transition">
+                        Selecionar <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Técnica 3: Volume Egípcio -->
+            <div class="bg-lashDark-800 rounded-3xl p-6 border border-lashDark-600 hover:border-lashGold-400/50 shadow-md transition-all duration-300 group glow-gold-hover">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-[9px] bg-lashDark-600 text-lashGold-400 font-bold uppercase tracking-widest px-2 py-0.5 rounded border border-lashGold-400/20">Luxo Texturado</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1 group-hover:text-lashGold-400 transition duration-300">Volume Egípcio</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-serif text-xl font-bold text-lashGold-400">R$ 170</span>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-300 mb-4 leading-relaxed">Efeito marcante, alinhado e sofisticado. A aplicação de cílios tecnológicos em formato de W cria textura e volume de forma harmónica e uniforme. 🖤</p>
+                <div class="flex flex-wrap items-center justify-between border-t border-lashDark-600 pt-3 text-xs text-gray-400 gap-2">
+                    <span class="flex items-center gap-1.5 text-lashGold-300"><i class="fa-solid fa-arrows-rotate"></i> Manutenção: R$ 100,00</span>
+                    <button onclick="preFillBooking('Volume Egípcio')" class="text-lashGold-400 hover:text-white font-bold tracking-wider uppercase text-xs flex items-center gap-1 transition">
+                        Selecionar <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Técnica 4: Fox Eyes -->
+            <div class="bg-lashDark-800 rounded-3xl p-6 border border-lashDark-600 hover:border-lashGold-400/50 shadow-md transition-all duration-300 group glow-gold-hover">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <span class="text-[9px] bg-amber-500/10 text-amber-400 font-bold uppercase tracking-widest px-2 py-0.5 rounded border border-amber-400/20">Tendência</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1 group-hover:text-lashGold-400 transition duration-300">Fox Eyes</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-serif text-xl font-bold text-lashGold-400">R$ 180</span>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-300 mb-4 leading-relaxed">Alongado e puxado, criando um olhar sensual e imponente. Ideal para levantar a expressão facial através de um design lateral sofisticado. 🦊</p>
+                <div class="flex flex-wrap items-center justify-between border-t border-lashDark-600 pt-3 text-xs text-gray-400 gap-2">
+                    <span class="flex items-center gap-1.5 text-lashGold-300"><i class="fa-solid fa-arrows-rotate"></i> Manutenção: R$ 100,00</span>
+                    <button onclick="preFillBooking('Fox Eyes')" class="text-lashGold-400 hover:text-white font-bold tracking-wider uppercase text-xs flex items-center gap-1 transition">
+                        Selecionar <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuidados Pós-Extensão (Estética Black and Gold) -->
+        <section id="cuidados" class="mt-16 bg-gradient-to-br from-black to-lashDark-800 text-white rounded-3xl p-8 border border-lashGold-400/20 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-lashGold-400 text-9xl">
+                <i class="fa-solid fa-eye"></i>
+            </div>
+            
+            <div class="relative z-10 max-w-xl">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-lashGold-400 uppercase block mb-1">Durabilidade & Saúde</span>
+                <h2 class="font-serif text-2xl md:text-3xl font-semibold mb-6">Guia de Cuidados em Casa</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex gap-3">
+                        <div class="text-lashGold-400 text-xl shrink-0 mt-0.5"><i class="fa-regular fa-clock"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1 text-white">Primeiras 24 Horas</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Evite molhar, vapores quentes e fontes de calor direta para garantir a fixação total.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="text-lashGold-400 text-xl shrink-0 mt-0.5"><i class="fa-solid fa-wand-magic"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1 text-white">Escovagem Diária</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Penteie uma vez por dia com a escovinha limpa, sempre com movimentos suaves.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="text-lashGold-400 text-xl shrink-0 mt-0.5"><i class="fa-solid fa-ban"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1 text-white">Evite Produtos Oleosos</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Não utilize rímel ou desmaquilhantes bifásicos à base de óleos na região dos olhos.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="text-lashGold-400 text-xl shrink-0 mt-0.5"><i class="fa-solid fa-bed"></i></div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1 text-white">Atenção ao Dormir</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Tente evitar dormir com a face pressionada no travesseiro para evitar fricção.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulário de Pré-Agendamento de Luxo -->
+        <section id="agendamento" class="my-16 bg-lashDark-800 rounded-3xl p-6 md:p-8 border border-lashDark-600 shadow-2xl relative">
+            <div class="text-center mb-8">
+                <div class="inline-block p-3 rounded-full bg-lashDark-700 text-lashGold-400 mb-2 border border-lashGold-400/20">
+                    <i class="fa-regular fa-calendar-check text-xl"></i>
+                </div>
+                <span class="text-[10px] font-bold tracking-[0.2em] text-lashGold-400 uppercase block">Agendamento Online</span>
+                <h2 class="font-serif text-2xl md:text-3xl font-semibold text-white mt-1">Reserve a Sua Sessão</h2>
+                <p class="text-xs text-gray-400 mt-1">Escolha a data e horário desejados para iniciar o agendamento no WhatsApp</p>
+            </div>
+
+            <form id="bookingForm" onsubmit="sendWhatsApp(event)" class="space-y-5 max-w-lg mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Nome da Cliente -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2" for="name">O Seu Nome</label>
+                        <input required type="text" id="name" class="w-full bg-black/40 border border-lashDark-600 focus:border-lashGold-400 focus:ring-1 focus:ring-lashGold-400 rounded-xl p-3 text-sm text-white transition outline-none" placeholder="Nome Completo">
+                    </div>
+                    <!-- Contacto / Telemóvel -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2" for="phone">Telemóvel / WhatsApp</label>
+                        <input required type="tel" id="phone" class="w-full bg-black/40 border border-lashDark-600 focus:border-lashGold-400 focus:ring-1 focus:ring-lashGold-400 rounded-xl p-3 text-sm text-white transition outline-none" placeholder="(65) 99999-9999">
+                    </div>
+                </div>
+
+                <!-- Escolha do Estilo -->
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2" for="technique">Estilo de Cílios</label>
+                    <select id="technique" class="w-full bg-black/40 border border-lashDark-600 focus:border-lashGold-400 focus:ring-1 focus:ring-lashGold-400 rounded-xl p-3 text-sm text-white transition outline-none">
+                        <option value="Brasileiro Express" class="bg-lashDark-800">Brasileiro Express (R$150)</option>
+                        <option value="Volume Brasileiro" class="bg-lashDark-800">Volume Brasileiro (R$170)</option>
+                        <option value="Volume Egípcio" class="bg-lashDark-800">Volume Egípcio (R$170)</option>
+                        <option value="Fox Eyes" class="bg-lashDark-800">Fox Eyes (R$180)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Data Desejada -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2" for="date">Data</label>
+                        <!-- A classe [color-scheme:dark] força o calendário a abrir no modo escuro nos telemóveis -->
+                        <input required type="date" id="date" class="w-full bg-black/40 border border-lashDark-600 focus:border-lashGold-400 focus:ring-1 focus:ring-lashGold-400 rounded-xl p-3 text-sm text-white transition outline-none [color-scheme:dark]">
+                    </div>
+                    <!-- Horário Preferencial -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2" for="time">Horário</label>
+                        <select required id="time" class="w-full bg-black/40 border border-lashDark-600 focus:border-lashGold-400 focus:ring-1 focus:ring-lashGold-400 rounded-xl p-3 text-sm text-white transition outline-none">
+                            <option value="" disabled selected class="bg-lashDark-800">Selecione a hora</option>
+                            <optgroup label="Manhã" class="bg-lashDark-800 text-lashGold-400">
+                                <option value="08:00" class="text-white">08:00</option>
+                                <option value="09:00" class="text-white">09:00</option>
+                                <option value="10:00" class="text-white">10:00</option>
+                                <option value="11:00" class="text-white">11:00</option>
+                            </optgroup>
+                            <optgroup label="Tarde" class="bg-lashDark-800 text-lashGold-400">
+                                <option value="13:00" class="text-white">13:00</option>
+                                <option value="14:00" class="text-white">14:00</option>
+                                <option value="15:00" class="text-white">15:00</option>
+                                <option value="16:00" class="text-white">16:00</option>
+                                <option value="17:00" class="text-white">17:00</option>
+                                <option value="18:00" class="text-white">18:00</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Campo de Notas Adicionais -->
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2" for="note">Observações ou Dúvidas</label>
+                    <textarea id="note" rows="3" class="w-full bg-black/40 border border-lashDark-600 focus:border-lashGold-400 focus:ring-1 focus:ring-lashGold-400 rounded-xl p-3 text-sm text-white transition outline-none" placeholder="Alguma dúvida, sensibilidade ou detalhe extra que gostasse de mencionar?"></textarea>
+                </div>
+
+                <!-- Botão de Envio Elegante -->
+                <button type="submit" class="w-full bg-lashGold-400 hover:bg-lashGold-500 text-lashDark-900 font-bold tracking-widest uppercase text-xs py-4 px-6 rounded-xl transition duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-lashGold-400/20 mt-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Solicitar Agendamento
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Rodapé Premium -->
+    <footer class="bg-black pt-16 pb-12 px-4 text-center border-t border-lashDark-600/50">
+        <div class="max-w-md mx-auto space-y-6">
+            <span class="font-cursive text-3xl text-lashGold-400">Obrigada pela sua preferência</span>
+            <div class="flex justify-center gap-6 text-gray-400 text-lg">
+                <a href="#" class="hover:text-lashGold-400 transition"><i class="fa-brands fa-instagram"></i></a>
+                <!-- Link direto atualizado para abertura inteligente -->
+                <button onclick="openWhatsAppDirect('Olá! Gostaria de saber mais sobre as extensões de cílios.')" class="hover:text-lashGold-400 transition"><i class="fa-brands fa-whatsapp"></i></button>
+                <a href="#" class="hover:text-lashGold-400 transition"><i class="fa-regular fa-envelope"></i></a>
+            </div>
+            <p class="text-[9px] uppercase tracking-widest text-gray-500">© 2026 Studio SM • Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Barra Flutuante de Acesso Rápido -->
+    <div id="floating-bar" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92%] max-w-md bg-lashDark-800/95 backdrop-blur-md border border-lashGold-400/30 rounded-2xl p-3 shadow-2xl z-40 flex items-center justify-between gap-3 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-500 ease-in-out">
+        <div class="text-left pl-2 hidden min-[370px]:block">
+            <span class="text-[8px] tracking-widest text-lashGold-400 uppercase font-bold">Cílios Premium</span>
+            <p class="font-serif text-xs font-bold text-white">Gostaria de agendar?</p>
+        </div>
+        <div class="flex items-center gap-2 w-full min-[370px]:w-auto justify-end">
+            <!-- Botão de Dúvida Direta -->
+            <button onclick="openWhatsAppDirect('Olá! Gostaria de tirar uma dúvida sobre os cílios.')" class="bg-lashDark-700 hover:bg-lashDark-600 text-lashGold-400 border border-lashDark-600 rounded-xl p-3 text-sm transition flex items-center justify-center gap-2 font-semibold">
+                <i class="fa-brands fa-whatsapp text-base"></i> <span class="text-xs uppercase tracking-wider font-bold hidden sm:inline">Dúvidas</span>
+            </button>
+            <!-- Botão de Agendamento Rápido -->
+            <button onclick="scrollToBooking()" class="flex-1 min-[370px]:flex-initial bg-lashGold-400 hover:bg-lashGold-500 text-lashDark-900 rounded-xl py-3 px-4 text-xs uppercase tracking-wider font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-lashGold-400/10">
+                <i class="fa-regular fa-calendar"></i> Agendar Agora
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Partilha & Acesso Universal (Perfeito para PC e Telemóvel) -->
+    <div id="share-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-lashDark-800 border border-lashGold-400/30 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative transform scale-95 transition-transform duration-300" id="share-modal-container">
+            <!-- Botão de Fechar -->
+            <button onclick="closeShareModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="font-cursive text-3xl text-lashGold-400 block mb-1">Partilhar</span>
+            <h3 class="font-serif text-lg tracking-wider font-bold text-white uppercase mb-4">Aceder & Divulgar</h3>
+            
+            <!-- QR Code para acesso do telemóvel a partir do PC -->
+            <div class="bg-white p-3 rounded-2xl inline-block mb-4 shadow-lg">
+                <img id="qr-code-img" src="" alt="Código QR do Catálogo" class="w-36 h-36 mx-auto">
+            </div>
+            
+            <p class="text-xs text-gray-400 mb-4 px-2">Aponte a câmara do seu telemóvel para o código acima para aceder instantaneamente, ou utilize os botões abaixo:</p>
+
+            <!-- Campo de Link Direto com Copiar -->
+            <div class="flex items-center gap-2 bg-black/40 border border-lashDark-600 rounded-xl p-2 mb-4">
+                <input type="text" id="share-link-input" readonly class="bg-transparent text-xs text-gray-300 outline-none flex-1 px-2 select-all">
+                <button onclick="copyToClipboardFromModal()" class="bg-lashGold-400 hover:bg-lashGold-500 text-lashDark-900 text-xs font-bold uppercase px-3 py-1.5 rounded-lg transition shrink-0">
+                    Copiar
+                </button>
+            </div>
+
+            <!-- Botão de Partilha Direta de PC -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <button onclick="shareViaWhatsAppWeb()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </button>
+                <button onclick="closeShareModal()" class="bg-lashDark-700 hover:bg-lashDark-600 text-gray-300 font-bold py-2 px-3 rounded-xl transition">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificações Toast -->
+    <div id="toast" class="fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 bg-white text-lashDark-900 text-xs px-6 py-3 rounded-full shadow-2xl font-semibold tracking-wide opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2 border border-lashGold-400">
+        <i class="fa-solid fa-check text-lashGold-500"></i> <span id="toast-message">Selecionado!</span>
+    </div>
+
+    <!-- Lógica JavaScript Dinâmica -->
+    <script>
+        // O SEU NÚMERO DE WHATSAPP (Formato universal com código do país: Brasil 55)
+        const MY_WHATSAPP_NUMBER = "5565993448537"; 
+
+        // Rolar suavemente até o formulário de reserva
+        function scrollToBooking() {
+            document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Nova funcionalidade: Detectar se é telemóvel ou PC para abrir o WhatsApp de forma otimizada
+        function openWhatsAppDirect(text) {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const encodedText = encodeURIComponent(text);
+            let url = "";
+
+            if (isMobile) {
+                // Abre o aplicativo nativo do WhatsApp em telemóveis
+                url = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodedText}`;
+            } else {
+                // Abre o WhatsApp Web no Computador de forma limpa e direta
+                url = `https://web.whatsapp.com/send?phone=${MY_WHATSAPP_NUMBER}&text=${encodedText}`;
+            }
+
+            window.open(url, '_blank');
+        }
+
+        // Função Inteligente de Partilha (Mobile -> Nativo, PC -> Modal Especial com QR Code)
+        function shareCatalog() {
+            const shareData = {
+                title: 'Studio SM - Lash Designer',
+                text: 'Confira o catálogo premium do Studio SM! ✨ Descubra os cílios perfeitos e faça o seu agendamento online.',
+                url: window.location.href
+            };
+
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+            // Se for telemóvel e possuir suporte nativo de partilha
+            if (isMobile && navigator.share) {
+                navigator.share(shareData)
+                    .then(() => showToast("Partilhado com sucesso! ✨"))
+                    .catch((err) => {
+                        if (err.name !== 'AbortError') {
+                            openShareModal();
+                        }
+                    });
+            } else {
+                // Se for PC ou navegador sem suporte nativo, abre o Modal Elegante com QR Code
+                openShareModal();
+            }
+        }
+
+        // Abre o Modal de Partilha com QR Code dinâmico e link correto
+        function openShareModal() {
+            const currentUrl = window.location.href;
+            
+            // Preenche o campo de link
+            document.getElementById('share-link-input').value = currentUrl;
+            
+            // Gera o QR Code dinamicamente apontando para a URL atual do catálogo
+            const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}&color=0a0a0a&bgcolor=ffffff`;
+            document.getElementById('qr-code-img').src = qrImgUrl;
+
+            // Transições visuais do modal
+            const modal = document.getElementById('share-modal');
+            const container = document.getElementById('share-modal-container');
+            
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100');
+            container.classList.remove('scale-95');
+            container.classList.add('scale-100');
+        }
+
+        // Fecha o modal de partilha
+        function closeShareModal() {
+            const modal = document.getElementById('share-modal');
+            const container = document.getElementById('share-modal-container');
+            
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+        }
+
+        // Copiar o link a partir do modal
+        function copyToClipboardFromModal() {
+            const copyText = document.getElementById('share-link-input');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // Suporte para iOS
+
+            try {
+                // Fallback robusto usando o método execCommand
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast("✨ Link copiado! Partilhe com as suas amigas.");
+                } else {
+                    showToast("Por favor, selecione e copie manualmente.");
+                }
+            } catch (err) {
+                showToast("Erro ao copiar o link de forma automática.");
+            }
+        }
+
+        // Partilhar o link do catálogo através do WhatsApp Web no PC
+        function shareViaWhatsAppWeb() {
+            const currentUrl = window.location.href;
+            const text = `Confira o catálogo premium do Studio SM! ✨ Descubra os cílios perfeitos e faça o seu agendamento online: ${currentUrl}`;
+            const encodedText = encodeURIComponent(text);
+            const url = `https://web.whatsapp.com/send?text=${encodedText}`;
+            window.open(url, '_blank');
+        }
+
+        // Controlar a visibilidade da barra de acesso rápido de forma dinâmica ao navegar
+        window.addEventListener('scroll', () => {
+            const floatingBar = document.getElementById('floating-bar');
+            const scrollPosition = window.scrollY;
+
+            // Mostra a barra quando o utilizador rola mais de 350px para baixo
+            if (scrollPosition > 350) {
+                floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+                floatingBar.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            } else {
+                floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+                floatingBar.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        // Função do Simulador de Olhar Interativo
+        function selectSim(id, name) {
+            document.querySelectorAll('.sim-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-lashGold-400', 'bg-lashGold-400/10');
+                btn.classList.add('border-lashDark-600', 'text-gray-400');
+            });
+
+            const activeBtn = document.getElementById(`btn-sim-${id}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'border-lashGold-400', 'bg-lashGold-400/10');
+                activeBtn.classList.remove('border-lashDark-600', 'text-gray-400');
+            }
+
+            document.querySelectorAll('.lash-path').forEach(path => {
+                path.classList.add('hidden');
+                path.setAttribute('opacity', '0');
+            });
+
+            const activePath = document.getElementById(`sim-${id}`);
+            if (activePath) {
+                activePath.classList.remove('hidden');
+                setTimeout(() => {
+                    activePath.setAttribute('opacity', '1');
+                }, 50);
+            }
+
+            const badge = document.getElementById('active-style-badge');
+            badge.innerText = name;
+            
+            badge.classList.remove('scale-100');
+            badge.classList.add('scale-105', 'bg-white', 'text-black');
+            setTimeout(() => {
+                badge.classList.remove('scale-105', 'bg-white', 'text-black');
+                badge.classList.add('scale-100');
+            }, 300);
+        }
+
+        // Preenchimento de escolha rápida na tabela para o formulário
+        function preFillBooking(techniqueName) {
+            const selectElement = document.getElementById('technique');
+            selectElement.value = techniqueName;
+            
+            document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Selecionou: ${techniqueName}!`);
+        }
+
+        // Função de notificações de sistema (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.innerText = message;
+            
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // Envio do formulário direto para o WhatsApp correto de acordo com a plataforma
+        function sendWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const technique = document.getElementById('technique').value;
+            const rawDate = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const note = document.getElementById('note').value;
+
+            // Formatar a data de YYYY-MM-DD para DD/MM/YYYY
+            const dateParts = rawDate.split('-');
+            const formattedDate = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+
+            let messageText = `✨ *NOVA SOLICITAÇÃO DE AGENDAMENTO* ✨\n\n`;
+            messageText += `🙋‍♀️ *Cliente:* ${name}\n`;
+            messageText += `📱 *Telefone:* ${phone}\n`;
+            messageText += `👁️ *Estilo de Cílios:* ${technique}\n`;
+            messageText += `📅 *Data Desejada:* ${formattedDate}\n`;
+            messageText += `⏰ *Horário:* ${time}\n`;
+            
+            if (note.trim() !== "") {
+                messageText += `📝 *Observações:* ${note}\n`;
+            }
+            
+            messageText += `\n💌 _Olá! Gostaria de verificar a disponibilidade de vaga para o meu procedimento nesta data e horário._`;
+
+            // Utiliza o roteador de abertura universal inteligente
+            openWhatsAppDirect(messageText);
+        }
+    </script>
+</body>
+</html>
